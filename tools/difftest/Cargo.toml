@@ -1,0 +1,16 @@
+[package]
+name = "difftest"
+description = "Differential test driver against the reference C implementation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bang = { path = "../../crates/bang" }
+basm = { path = "../../crates/basm" }
+bm = { path = "../../crates/bm" }

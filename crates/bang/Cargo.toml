@@ -1,0 +1,16 @@
+[package]
+name = "bang"
+description = "Bang language compiler targeting BM"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bm = { path = "../bm" }
+basm = { path = "../basm" }

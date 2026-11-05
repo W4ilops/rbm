@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/bm", "crates/basm", "crates/bang", "tools/difftest"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/W4ilops/rbm"
+keywords = ["virtual-machine", "assembler", "bytecode", "emulator"]
+categories = ["compilers", "emulators", "development-tools"]
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
