@@ -1,0 +1,8 @@
+%include "std.hasm"
+
+%entry main:
+    push '0'
+    push '1'
+    push '2'
+    halt
+

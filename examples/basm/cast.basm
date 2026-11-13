@@ -1,0 +1,33 @@
+%include "std.hasm"
+
+%entry main:
+  push 3.1415
+  f2i
+  call dump_i64
+  
+  push 3.1415
+  f2u
+  call dump_u64
+  
+  push -1.0
+  f2i
+  call dump_i64
+  
+  push -1.0
+  f2u
+  call dump_u64
+  
+  push 69
+  i2f
+  call dump_f64
+  
+  push -420
+  i2f
+  call dump_f64
+  
+  push 69
+  u2f
+  call dump_f64
+  
+  halt
+
