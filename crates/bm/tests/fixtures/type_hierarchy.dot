@@ -1,0 +1,20 @@
+digraph Types {
+    Any
+    Any -> Any
+    Float
+    Float -> Any
+    Signed_Int
+    Signed_Int -> Any
+    Unsigned_Int
+    Unsigned_Int -> Any
+    Mem_Addr
+    Mem_Addr -> Unsigned_Int
+    Inst_Addr
+    Inst_Addr -> Unsigned_Int
+    Stack_Addr
+    Stack_Addr -> Unsigned_Int
+    Native_ID
+    Native_ID -> Unsigned_Int
+    Bool
+    Bool -> Unsigned_Int
+}

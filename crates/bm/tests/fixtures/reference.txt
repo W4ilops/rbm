@@ -1,0 +1,244 @@
+inst 0 nop - - -
+inst 1 push Any - -
+inst 2 drop - Any -
+inst 3 dup Unsigned_Int - -
+inst 4 swap Unsigned_Int - -
+inst 5 plusi - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 6 minusi - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 7 multi - Signed_Int,Signed_Int Signed_Int
+inst 8 divi - Signed_Int,Signed_Int Signed_Int
+inst 9 modi - Signed_Int,Signed_Int Signed_Int
+inst 10 multu - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 11 divu - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 12 modu - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 13 plusf - Float,Float Float
+inst 14 minusf - Float,Float Float
+inst 15 multf - Float,Float Float
+inst 16 divf - Float,Float Float
+inst 17 jmp Inst_Addr - -
+inst 18 jmp_if Inst_Addr - -
+inst 19 ret - Inst_Addr -
+inst 20 call Inst_Addr - Inst_Addr
+inst 21 native Native_ID - -
+inst 22 halt - - -
+inst 23 not - Bool Bool
+inst 24 eqi - Signed_Int,Signed_Int Bool
+inst 25 gei - Signed_Int,Signed_Int Bool
+inst 26 gti - Signed_Int,Signed_Int Bool
+inst 27 lei - Signed_Int,Signed_Int Bool
+inst 28 lti - Signed_Int,Signed_Int Bool
+inst 29 nei - Signed_Int,Signed_Int Bool
+inst 30 equ - Unsigned_Int,Unsigned_Int Bool
+inst 31 geu - Unsigned_Int,Unsigned_Int Bool
+inst 32 gtu - Unsigned_Int,Unsigned_Int Bool
+inst 33 leu - Unsigned_Int,Unsigned_Int Bool
+inst 34 ltu - Unsigned_Int,Unsigned_Int Bool
+inst 35 neu - Unsigned_Int,Unsigned_Int Bool
+inst 36 eqf - Float,Float Bool
+inst 37 gef - Float,Float Bool
+inst 38 gtf - Float,Float Bool
+inst 39 lef - Float,Float Bool
+inst 40 ltf - Float,Float Bool
+inst 41 nef - Float,Float Bool
+inst 42 andb - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 43 orb - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 44 xor - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 45 shr - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 46 shl - Unsigned_Int,Unsigned_Int Unsigned_Int
+inst 47 notb - Unsigned_Int Unsigned_Int
+inst 48 read8u - Mem_Addr Unsigned_Int
+inst 49 read16u - Mem_Addr Unsigned_Int
+inst 50 read32u - Mem_Addr Unsigned_Int
+inst 51 read64u - Mem_Addr Unsigned_Int
+inst 52 read8i - Mem_Addr Signed_Int
+inst 53 read16i - Mem_Addr Signed_Int
+inst 54 read32i - Mem_Addr Signed_Int
+inst 55 read64i - Mem_Addr Signed_Int
+inst 56 write8 - Mem_Addr,Unsigned_Int -
+inst 57 write16 - Mem_Addr,Unsigned_Int -
+inst 58 write32 - Mem_Addr,Unsigned_Int -
+inst 59 write64 - Mem_Addr,Unsigned_Int -
+inst 60 i2f - Signed_Int Float
+inst 61 u2f - Unsigned_Int Float
+inst 62 f2i - Float Signed_Int
+inst 63 f2u - Float Unsigned_Int
+type 0 Any Any any
+type 1 Float Any f64
+type 2 Signed_Int Any i64
+type 3 Unsigned_Int Any u64
+type 4 Mem_Addr Unsigned_Int u64
+type 5 Inst_Addr Unsigned_Int u64
+type 6 Stack_Addr Unsigned_Int u64
+type 7 Native_ID Unsigned_Int u64
+type 8 Bool Unsigned_Int u64
+subtype Any Any 1
+subtype Any Float 0
+subtype Any Signed_Int 0
+subtype Any Unsigned_Int 0
+subtype Any Mem_Addr 0
+subtype Any Inst_Addr 0
+subtype Any Stack_Addr 0
+subtype Any Native_ID 0
+subtype Any Bool 0
+subtype Float Any 1
+subtype Float Float 1
+subtype Float Signed_Int 0
+subtype Float Unsigned_Int 0
+subtype Float Mem_Addr 0
+subtype Float Inst_Addr 0
+subtype Float Stack_Addr 0
+subtype Float Native_ID 0
+subtype Float Bool 0
+subtype Signed_Int Any 1
+subtype Signed_Int Float 0
+subtype Signed_Int Signed_Int 1
+subtype Signed_Int Unsigned_Int 0
+subtype Signed_Int Mem_Addr 0
+subtype Signed_Int Inst_Addr 0
+subtype Signed_Int Stack_Addr 0
+subtype Signed_Int Native_ID 0
+subtype Signed_Int Bool 0
+subtype Unsigned_Int Any 1
+subtype Unsigned_Int Float 0
+subtype Unsigned_Int Signed_Int 0
+subtype Unsigned_Int Unsigned_Int 1
+subtype Unsigned_Int Mem_Addr 0
+subtype Unsigned_Int Inst_Addr 0
+subtype Unsigned_Int Stack_Addr 0
+subtype Unsigned_Int Native_ID 0
+subtype Unsigned_Int Bool 0
+subtype Mem_Addr Any 1
+subtype Mem_Addr Float 0
+subtype Mem_Addr Signed_Int 0
+subtype Mem_Addr Unsigned_Int 1
+subtype Mem_Addr Mem_Addr 1
+subtype Mem_Addr Inst_Addr 0
+subtype Mem_Addr Stack_Addr 0
+subtype Mem_Addr Native_ID 0
+subtype Mem_Addr Bool 0
+subtype Inst_Addr Any 1
+subtype Inst_Addr Float 0
+subtype Inst_Addr Signed_Int 0
+subtype Inst_Addr Unsigned_Int 1
+subtype Inst_Addr Mem_Addr 0
+subtype Inst_Addr Inst_Addr 1
+subtype Inst_Addr Stack_Addr 0
+subtype Inst_Addr Native_ID 0
+subtype Inst_Addr Bool 0
+subtype Stack_Addr Any 1
+subtype Stack_Addr Float 0
+subtype Stack_Addr Signed_Int 0
+subtype Stack_Addr Unsigned_Int 1
+subtype Stack_Addr Mem_Addr 0
+subtype Stack_Addr Inst_Addr 0
+subtype Stack_Addr Stack_Addr 1
+subtype Stack_Addr Native_ID 0
+subtype Stack_Addr Bool 0
+subtype Native_ID Any 1
+subtype Native_ID Float 0
+subtype Native_ID Signed_Int 0
+subtype Native_ID Unsigned_Int 1
+subtype Native_ID Mem_Addr 0
+subtype Native_ID Inst_Addr 0
+subtype Native_ID Stack_Addr 0
+subtype Native_ID Native_ID 1
+subtype Native_ID Bool 0
+subtype Bool Any 1
+subtype Bool Float 0
+subtype Bool Signed_Int 0
+subtype Bool Unsigned_Int 1
+subtype Bool Mem_Addr 0
+subtype Bool Inst_Addr 0
+subtype Bool Stack_Addr 0
+subtype Bool Native_ID 0
+subtype Bool Bool 1
+err 0 ERR_OK
+err 1 ERR_STACK_OVERFLOW
+err 2 ERR_STACK_UNDERFLOW
+err 3 ERR_ILLEGAL_INST
+err 4 ERR_ILLEGAL_INST_ACCESS
+err 5 ERR_ILLEGAL_OPERAND
+err 6 ERR_ILLEGAL_MEMORY_ACCESS
+err 7 ERR_DIV_BY_ZERO
+err 8 ERR_NULL_NATIVE
+conv any any 0000000000000005 0000000000000005
+conv any u64 0000000000000005 0000000000000005
+conv any i64 0000000000000005 0000000000000005
+conv any f64 0000000000000005 0000000000000005
+conv u64 any 0000000000000000 0000000000000000
+conv u64 any 0000000000000001 0000000000000001
+conv u64 any 000000000000002a 000000000000002a
+conv u64 any 7fffffffffffffff 7fffffffffffffff
+conv u64 any 8000000000000000 8000000000000000
+conv u64 any ffffffffffffffff ffffffffffffffff
+conv u64 u64 0000000000000000 0000000000000000
+conv u64 u64 0000000000000001 0000000000000001
+conv u64 u64 000000000000002a 000000000000002a
+conv u64 u64 7fffffffffffffff 7fffffffffffffff
+conv u64 u64 8000000000000000 8000000000000000
+conv u64 u64 ffffffffffffffff ffffffffffffffff
+conv u64 i64 0000000000000000 0000000000000000
+conv u64 i64 0000000000000001 0000000000000001
+conv u64 i64 000000000000002a 000000000000002a
+conv u64 i64 7fffffffffffffff 7fffffffffffffff
+conv u64 i64 8000000000000000 8000000000000000
+conv u64 i64 ffffffffffffffff ffffffffffffffff
+conv u64 f64 0000000000000000 0000000000000000
+conv u64 f64 0000000000000001 3ff0000000000000
+conv u64 f64 000000000000002a 4045000000000000
+conv u64 f64 7fffffffffffffff 43e0000000000000
+conv u64 f64 8000000000000000 43e0000000000000
+conv u64 f64 ffffffffffffffff 43f0000000000000
+conv i64 any 0000000000000000 0000000000000000
+conv i64 any 0000000000000001 0000000000000001
+conv i64 any ffffffffffffffff ffffffffffffffff
+conv i64 any 000000000000002a 000000000000002a
+conv i64 any 8000000000000000 8000000000000000
+conv i64 any 7fffffffffffffff 7fffffffffffffff
+conv i64 u64 0000000000000000 0000000000000000
+conv i64 u64 0000000000000001 0000000000000001
+conv i64 u64 ffffffffffffffff ffffffffffffffff
+conv i64 u64 000000000000002a 000000000000002a
+conv i64 u64 8000000000000000 8000000000000000
+conv i64 u64 7fffffffffffffff 7fffffffffffffff
+conv i64 i64 0000000000000000 0000000000000000
+conv i64 i64 0000000000000001 0000000000000001
+conv i64 i64 ffffffffffffffff ffffffffffffffff
+conv i64 i64 000000000000002a 000000000000002a
+conv i64 i64 8000000000000000 8000000000000000
+conv i64 i64 7fffffffffffffff 7fffffffffffffff
+conv i64 f64 0000000000000000 0000000000000000
+conv i64 f64 0000000000000001 3ff0000000000000
+conv i64 f64 ffffffffffffffff bff0000000000000
+conv i64 f64 000000000000002a 4045000000000000
+conv i64 f64 8000000000000000 c3e0000000000000
+conv i64 f64 7fffffffffffffff 43e0000000000000
+conv f64 any 0000000000000000 0000000000000000
+conv f64 any 3ff8000000000000 3ff8000000000000
+conv f64 any 4007333333333333 4007333333333333
+conv f64 any 4202a05f20000000 4202a05f20000000
+conv f64 any 419d6f3457000000 419d6f3457000000
+conv f64 any bff8000000000000 bff8000000000000
+conv f64 any c007333333333333 c007333333333333
+conv f64 any c202a05f20000000 c202a05f20000000
+conv f64 u64 0000000000000000 0000000000000000
+conv f64 u64 3ff8000000000000 0000000000000001
+conv f64 u64 4007333333333333 0000000000000002
+conv f64 u64 4202a05f20000000 00000002540be400
+conv f64 u64 419d6f3457000000 00000000075bcd15
+conv f64 i64 0000000000000000 0000000000000000
+conv f64 i64 3ff8000000000000 0000000000000001
+conv f64 i64 4007333333333333 0000000000000002
+conv f64 i64 4202a05f20000000 00000002540be400
+conv f64 i64 419d6f3457000000 00000000075bcd15
+conv f64 i64 bff8000000000000 ffffffffffffffff
+conv f64 i64 c007333333333333 fffffffffffffffe
+conv f64 i64 c202a05f20000000 fffffffdabf41c00
+conv f64 f64 0000000000000000 0000000000000000
+conv f64 f64 3ff8000000000000 3ff8000000000000
+conv f64 f64 4007333333333333 4007333333333333
+conv f64 f64 4202a05f20000000 4202a05f20000000
+conv f64 f64 419d6f3457000000 419d6f3457000000
+conv f64 f64 bff8000000000000 bff8000000000000
+conv f64 f64 c007333333333333 c007333333333333
+conv f64 f64 c202a05f20000000 c202a05f20000000
