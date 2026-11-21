@@ -1,0 +1,8 @@
+%entry main:
+%for i from 0 to 1000
+%scope
+%const x = i * 2 + 1
+%assert x == i * 2 + 1
+%end
+%end
+    halt

@@ -1,0 +1,24 @@
+%entry main:
+    push 0
+loop:
+    dup 0
+    push 8191
+    andb
+    push 8
+    multu
+    dup 1
+    write64
+    dup 0
+    push 8191
+    andb
+    push 8
+    multu
+    read64u
+    drop
+    push 1
+    plusi
+    dup 0
+    push 10000000
+    ltu
+    jmp_if loop
+    halt

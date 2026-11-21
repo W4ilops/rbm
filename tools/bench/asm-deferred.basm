@@ -1,0 +1,12 @@
+%entry main:
+%for i from 0 to 300
+%scope
+    jmp l
+l:
+    push after
+    drop
+after_label:
+%const after = i + 1
+%end
+%end
+    halt

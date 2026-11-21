@@ -1,0 +1,10 @@
+%entry main:
+    push 0
+loop:
+    push 1
+    plusi
+    dup 0
+    push 30000000
+    ltu
+    jmp_if loop
+    halt

@@ -1,0 +1,32 @@
+%native write
+%const out = byte_array(8, 0)
+
+%entry main:
+    push 32
+    call fib
+    push out
+    swap 1
+    write64
+    push out
+    push 8
+    native write
+    halt
+
+fib:
+    swap 1
+    dup 0
+    push 2
+    ltu
+    jmp_if base
+    dup 0
+    push 1
+    minusi
+    call fib
+    swap 1
+    push 2
+    minusi
+    call fib
+    plusi
+base:
+    swap 1
+    ret

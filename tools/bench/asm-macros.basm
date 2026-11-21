@@ -1,0 +1,11 @@
+%macro twice(a)
+%const y = a + a
+%assert y == a + a
+%end
+%entry main:
+%for i from 0 to 1000
+%scope
+%twice(i)
+%end
+%end
+    halt
