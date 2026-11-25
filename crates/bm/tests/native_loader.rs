@@ -4,6 +4,7 @@
 
 use std::ffi::OsStr;
 
+#[cfg(target_os = "linux")]
 use bm::native_loader::LOADER_CAPACITY;
 use bm::{LoadError, Vm};
 
