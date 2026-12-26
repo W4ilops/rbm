@@ -1,7 +1,7 @@
 //! Statement nesting, macro recursion and their combination.
 //!
 //! Every input runs in the real `basm` executable in a child process, with a
-//! 2 MiB stack and a wall-clock limit, so a regression that overflows the
+//! 4 MiB stack and a wall-clock limit, so a regression that overflows the
 //! stack or loops ends in a failed assertion here and not in an aborted test
 //! harness. The same file runs in the debug and the release profile.
 
@@ -13,8 +13,11 @@ use std::time::{Duration, Instant};
 
 use basm::{MAX_BLOCK_DEPTH, MAX_MACRO_DEPTH, MAX_TRANSLATE_DEPTH};
 
-/// The deepest accepted inputs must fit the 2 MiB stack of a test thread.
-const STACK_KB: u32 = 2048;
+/// The deepest accepted inputs must fit this stack. The largest, a chain of
+/// 500 constants below 128 macros, needs about 1.95 MiB in a debug build on
+/// x86-64 Linux and more on aarch64 macOS, whose frames are larger; 4 MiB
+/// leaves room for both and is still half the default main thread.
+const STACK_KB: u32 = 4096;
 
 struct Run {
     code: Option<i32>,

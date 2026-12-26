@@ -182,19 +182,22 @@ fn symlinks_hard_links_and_special_files_are_written_in_place() {
             .file_type()
             .is_char_device()
     );
-    let o = basm(&d, &["-o", "/dev/full", "t.basm"]);
-    assert_eq!(o.status.code(), Some(1));
-    assert!(
-        stderr(&o).contains("Could not write to file `/dev/full`"),
-        "{}",
-        stderr(&o)
-    );
-    assert!(
-        fs::symlink_metadata("/dev/full")
-            .unwrap()
-            .file_type()
-            .is_char_device()
-    );
+    // `/dev/full` exists only on Linux.
+    if cfg!(target_os = "linux") {
+        let o = basm(&d, &["-o", "/dev/full", "t.basm"]);
+        assert_eq!(o.status.code(), Some(1));
+        assert!(
+            stderr(&o).contains("Could not write to file `/dev/full`"),
+            "{}",
+            stderr(&o)
+        );
+        assert!(
+            fs::symlink_metadata("/dev/full")
+                .unwrap()
+                .file_type()
+                .is_char_device()
+        );
+    }
     // A FIFO is written through.
     let fifo = d.join("pipe.bm");
     assert!(

@@ -193,9 +193,12 @@ fn evaluation_depth_is_bounded() {
         t + &format!("%entry m:\n push c{}\n", n - 1)
     };
     // Run on a small stack: the budget, not the stack, must stop the chain.
+    // Reaching the budget takes 512 bindings of about 4 KiB of debug frames
+    // each: 2.0 MiB on x86-64 Linux and about 2.1 MiB on aarch64 macOS, whose
+    // frames are larger. 4 MiB leaves room for both.
     let run = |t: String| {
         std::thread::Builder::new()
-            .stack_size(2 << 20)
+            .stack_size(4 << 20)
             .spawn(move || asm(&t))
             .unwrap()
             .join()
